@@ -1,0 +1,283 @@
+<svg width="1600" height="1120" viewBox="0 0 1600 1120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">HERE 校园安全与心理健康协同平台系统架构</title>
+  <desc id="desc">学生端和管理端通过同源 HTTPS API 连接 FastAPI 后端，后端使用 JWT 和角色权限控制访问，连接共享数据、审计、DeepSeek、高德与邮件服务。</desc>
+  <defs>
+    <linearGradient id="canvas" x1="130" y1="20" x2="1480" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F7EC"/>
+      <stop offset="0.56" stop-color="#F1F3E7"/>
+      <stop offset="1" stop-color="#EEF1E5"/>
+    </linearGradient>
+    <linearGradient id="backend" x1="560" y1="286" x2="1040" y2="772" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#264C3A"/>
+      <stop offset="1" stop-color="#193529"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="70" y1="285" x2="490" y2="775" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCFBF4"/>
+      <stop offset="1" stop-color="#F4F1E5"/>
+    </linearGradient>
+    <filter id="shadow" x="26" y="250" width="1548" height="810" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#294536" flood-opacity="0.08"/>
+    </filter>
+    <filter id="soft" x="40" y="270" width="460" height="530" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#233E30" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#58715F"/>
+    </marker>
+    <clipPath id="frame">
+      <rect x="40" y="32" width="1520" height="1056" rx="36"/>
+    </clipPath>
+    <style>
+      .eyebrow { font: 600 13px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; letter-spacing: 2.2px; fill: #68796B; }
+      .title { font: 700 42px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #173327; letter-spacing: -1.2px; }
+      .subtitle { font: 400 17px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #647367; }
+      .section { font: 600 21px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #1C392C; }
+      .small { font: 400 14px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #647367; }
+      .small-strong { font: 600 14px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #345140; }
+      .card-title { font: 700 29px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #183427; letter-spacing: -0.5px; }
+      .card-subtitle { font: 500 14px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #6D7B6E; }
+      .item { font: 500 15px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #334D3D; }
+      .backend-title { font: 700 30px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #F9FAF2; letter-spacing: -0.4px; }
+      .backend-sub { font: 400 14px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #CAD7C8; }
+      .module { font: 600 14px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #F3F6EB; }
+      .module-sub { font: 400 12px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #AFC2B1; }
+      .loop { font: 600 15px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #294635; }
+      .note { font: 400 12px "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; fill: #728175; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect x="40" y="32" width="1520" height="1056" rx="36" fill="url(#canvas)"/>
+    <circle cx="1410" cy="104" r="270" fill="#E5ECDD" fill-opacity="0.58"/>
+    <circle cx="1410" cy="104" r="196" stroke="#AFC0AA" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="1410" cy="104" r="126" stroke="#AFC0AA" stroke-opacity="0.28" stroke-width="1.2"/>
+    <path d="M1288 49C1353 91 1423 86 1497 40" stroke="#B9C8B4" stroke-width="1.2" stroke-opacity="0.55"/>
+    <path d="M1330 24C1374 81 1438 124 1514 131" stroke="#B9C8B4" stroke-width="1.2" stroke-opacity="0.34"/>
+
+    <g>
+      <circle cx="96" cy="86" r="24" fill="#234A38"/>
+      <path d="M83 77V95M109 77V95M83 86H109" stroke="#F6F7ED" stroke-width="3.2" stroke-linecap="round"/>
+      <text x="134" y="81" class="eyebrow">HERE / PRODUCT ARCHITECTURE</text>
+      <text x="134" y="104" class="eyebrow" fill="#8A968B">2026 · CAMPUS CARE NETWORK</text>
+    </g>
+
+    <text x="70" y="160" class="title">两个入口，一套协同网络</text>
+    <text x="70" y="194" class="subtitle">学生负责表达与记录，工作人员负责受理、转介与跟进；两端共享同一套后端与权限边界。</text>
+    <g transform="translate(1190 142)">
+      <rect width="336" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.74" stroke="#D6DFD1"/>
+      <circle cx="22" cy="22" r="5" fill="#C88B5D"/>
+      <text x="38" y="27" class="small-strong">同一后端 · 不同视野 · 可回看的闭环</text>
+    </g>
+
+    <g transform="translate(70 228)">
+      <rect width="1458" height="48" rx="24" fill="#FFFFFF" fill-opacity="0.64" stroke="#DCE3D7"/>
+      <circle cx="24" cy="24" r="5" fill="#3D604A"/>
+      <text x="42" y="29" class="small-strong">一条照护链路</text>
+      <text x="170" y="29" class="loop">表达</text>
+      <circle cx="219" cy="24" r="2.2" fill="#B7C6B5"/>
+      <text x="236" y="29" class="loop">受理</text>
+      <circle cx="285" cy="24" r="2.2" fill="#B7C6B5"/>
+      <text x="302" y="29" class="loop">转介</text>
+      <circle cx="351" cy="24" r="2.2" fill="#B7C6B5"/>
+      <text x="368" y="29" class="loop">跟进</text>
+      <circle cx="417" cy="24" r="2.2" fill="#B7C6B5"/>
+      <text x="434" y="29" class="loop">回看</text>
+      <circle cx="483" cy="24" r="2.2" fill="#B7C6B5"/>
+      <text x="500" y="29" class="loop">闭环</text>
+      <text x="1032" y="29" class="small">每一步都有状态、责任人与记录</text>
+    </g>
+
+    <g filter="url(#shadow)">
+      <rect x="70" y="300" width="420" height="470" rx="28" fill="url(#warm)" stroke="#DCE4D7"/>
+      <rect x="550" y="282" width="500" height="506" rx="30" fill="url(#backend)"/>
+      <rect x="1110" y="300" width="420" height="470" rx="28" fill="#FBF9F1" stroke="#E4DDCF"/>
+    </g>
+
+    <g>
+      <rect x="96" y="326" width="122" height="30" rx="15" fill="#E4ECDE"/>
+      <circle cx="112" cy="341" r="4" fill="#58765F"/>
+      <text x="124" y="346" class="small-strong">01 学生端</text>
+      <text x="96" y="397" class="card-title">先说出来</text>
+      <text x="96" y="424" class="card-subtitle">Expo · React Native Web · iOS / Android / Web</text>
+
+      <g transform="translate(96 458)">
+        <rect width="368" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#E2E7DD"/>
+        <circle cx="24" cy="26" r="9" fill="#DCE8D8"/>
+        <path d="M20 26H28M24 22V30" stroke="#55745E" stroke-width="1.7" stroke-linecap="round"/>
+        <text x="44" y="24" class="item">每日状态与心情记录</text>
+        <text x="44" y="40" class="note">按账号和本地日期回读</text>
+      </g>
+      <g transform="translate(96 520)">
+        <rect width="368" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#E2E7DD"/>
+        <circle cx="24" cy="26" r="9" fill="#F1E1D3"/>
+        <path d="M20 27C20 23 23 21 24 20C25 21 28 23 28 27C28 30 26 31 24 31C22 31 20 30 20 27Z" stroke="#A66F47" stroke-width="1.4"/>
+        <text x="44" y="24" class="item">暖心对话与主动求助</text>
+        <text x="44" y="40" class="note">用户确认后才发送给工作人员</text>
+      </g>
+      <g transform="translate(96 582)">
+        <rect width="368" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#E2E7DD"/>
+        <circle cx="24" cy="26" r="9" fill="#E3EAD9"/>
+        <path d="M20 29V23L24 20L28 23V29H20Z" stroke="#5C7B64" stroke-width="1.4"/>
+        <text x="44" y="24" class="item">求助进度与下一步</text>
+        <text x="44" y="40" class="note">已分配、已收到、已完成可回看</text>
+      </g>
+      <g transform="translate(96 644)">
+        <rect width="368" height="52" rx="16" fill="#FFFFFF" fill-opacity="0.74" stroke="#E2E7DD"/>
+        <circle cx="24" cy="26" r="9" fill="#DCE8D8"/>
+        <path d="M24 18C20 18 17 21 17 25C17 30 24 34 24 34C24 34 31 30 31 25C31 21 28 18 24 18Z" stroke="#55745E" stroke-width="1.4"/>
+        <text x="44" y="24" class="item">位置、围栏与安全工具</text>
+        <text x="44" y="40" class="note">高德地图 · 轨迹 · 报平安 / 紧急入口</text>
+      </g>
+      <g transform="translate(96 714)">
+        <rect width="368" height="34" rx="12" fill="#EDF1E7"/>
+        <text x="14" y="22" class="small">设备侧：SQLite / MMKV · 离线缓存与待发送队列</text>
+      </g>
+    </g>
+
+    <g>
+      <rect x="578" y="310" width="136" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.12"/>
+      <circle cx="594" cy="325" r="4" fill="#D5B184"/>
+      <text x="606" y="330" class="backend-sub" font-weight="600">02 协同后端</text>
+      <text x="578" y="380" class="backend-title">FastAPI / API v1</text>
+      <text x="578" y="406" class="backend-sub">JWT 身份 · RBAC 权限 · 统一业务规则与审计</text>
+
+      <g transform="translate(578 438)">
+        <rect width="208" height="78" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="31" class="module">身份与账号</text>
+        <text x="18" y="52" class="module-sub">学生 / 工作人员分离认证</text>
+      </g>
+      <g transform="translate(800 438)">
+        <rect width="222" height="78" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="31" class="module">求助与工单</text>
+        <text x="18" y="52" class="module-sub">受理 · 分配 · 进度 · 闭环</text>
+      </g>
+      <g transform="translate(578 530)">
+        <rect width="208" height="78" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="31" class="module">转介与跟进</text>
+        <text x="18" y="52" class="module-sub">辅导员 → 咨询师</text>
+      </g>
+      <g transform="translate(800 530)">
+        <rect width="222" height="78" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="31" class="module">知识资料</text>
+        <text x="18" y="52" class="module-sub">投稿 · 审核 · 发布 · 图谱状态</text>
+      </g>
+      <g transform="translate(578 622)">
+        <rect width="208" height="78" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="31" class="module">审计与统计</text>
+        <text x="18" y="52" class="module-sub">操作留痕 · 中心概览</text>
+      </g>
+      <g transform="translate(800 622)">
+        <rect width="222" height="78" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="31" class="module">校园位置</text>
+        <text x="18" y="52" class="module-sub">校园上下文 · 位置事件</text>
+      </g>
+
+      <rect x="578" y="718" width="444" height="42" rx="14" fill="#0F281E" fill-opacity="0.42" stroke="#FFFFFF" stroke-opacity="0.08"/>
+      <text x="596" y="744" class="module-sub">外部服务：DeepSeek · 高德地图 · SMTP　｜　密钥只保存在服务端</text>
+    </g>
+
+    <g>
+      <rect x="1136" y="326" width="128" height="30" rx="15" fill="#F2E5D8"/>
+      <circle cx="1152" cy="341" r="4" fill="#B77A4D"/>
+      <text x="1164" y="346" class="small-strong" fill="#845536">03 管理端</text>
+      <text x="1136" y="397" class="card-title">有人接得住</text>
+      <text x="1136" y="424" class="card-subtitle">React · Vite · 四类工作人员工作台</text>
+
+      <g transform="translate(1136 456)">
+        <rect width="176" height="44" rx="14" fill="#E5EDDF" stroke="#D3DFCE"/>
+        <text x="16" y="28" class="small-strong">高校辅导员</text>
+      </g>
+      <g transform="translate(1324 456)">
+        <rect width="180" height="44" rx="14" fill="#E5EDDF" stroke="#D3DFCE"/>
+        <text x="16" y="28" class="small-strong">心理咨询师</text>
+      </g>
+      <g transform="translate(1136 510)">
+        <rect width="176" height="44" rx="14" fill="#F2E9DD" stroke="#E3D7C7"/>
+        <text x="16" y="28" class="small-strong" fill="#7A583E">中心负责人</text>
+      </g>
+      <g transform="translate(1324 510)">
+        <rect width="180" height="44" rx="14" fill="#F2E9DD" stroke="#E3D7C7"/>
+        <text x="16" y="28" class="small-strong" fill="#7A583E">系统管理员</text>
+      </g>
+
+      <g transform="translate(1136 580)">
+        <rect width="368" height="116" rx="18" fill="#FFFFFF" fill-opacity="0.78" stroke="#E5E0D5"/>
+        <text x="18" y="28" class="small-strong">看到该看的，留下该留的</text>
+        <text x="18" y="50" class="note">学生与工单 · 转介与档案 · 知识审核 · 账号与审计</text>
+        <line x1="18" y1="64" x2="350" y2="64" stroke="#E7E2D7"/>
+        <text x="18" y="86" class="note">访问范围由角色、学生归属和个案分配共同决定</text>
+        <text x="18" y="104" class="note">系统管理员不读取学生个案正文</text>
+      </g>
+      <g transform="translate(1136 712)">
+        <rect width="368" height="36" rx="12" fill="#F6EBDD"/>
+        <circle cx="16" cy="18" r="4" fill="#B77A4D"/>
+        <text x="28" y="23" class="small-strong" fill="#7A583E">所有处置可追溯，所有权限有边界</text>
+      </g>
+    </g>
+
+    <g>
+      <path d="M490 526H550" stroke="#58715F" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <text x="520" y="507" text-anchor="middle" class="note" font-size="10">HTTPS</text>
+      <text x="520" y="562" text-anchor="middle" class="note" font-size="10">JWT</text>
+
+      <path d="M1050 526H1110" stroke="#58715F" stroke-width="1.8" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+      <text x="1080" y="507" text-anchor="middle" class="note" font-size="10">HTTPS</text>
+      <text x="1080" y="562" text-anchor="middle" class="note" font-size="10">JWT</text>
+    </g>
+
+    <g>
+      <rect x="70" y="826" width="690" height="196" rx="24" fill="#FFFFFF" fill-opacity="0.7" stroke="#DCE3D7"/>
+      <rect x="800" y="826" width="730" height="196" rx="24" fill="#FFFFFF" fill-opacity="0.7" stroke="#DCE3D7"/>
+
+      <text x="98" y="866" class="section">数据与可信记录</text>
+      <text x="98" y="892" class="small">共享业务数据与设备侧缓存分层，避免把“本机已保存”误认为“工作人员已收到”。</text>
+      <g transform="translate(98 914)">
+        <rect width="190" height="78" rx="16" fill="#EDF2E8"/>
+        <text x="16" y="30" class="small-strong">SQLite</text>
+        <text x="16" y="52" class="note">本地开发 / 当前演示</text>
+        <text x="16" y="68" class="note">持久化目录</text>
+      </g>
+      <g transform="translate(304 914)">
+        <rect width="190" height="78" rx="16" fill="#EDF2E8"/>
+        <text x="16" y="30" class="small-strong">SQL Server</text>
+        <text x="16" y="52" class="note">可选生产数据库</text>
+        <text x="16" y="68" class="note">Unicode 中文字段</text>
+      </g>
+      <g transform="translate(510 914)">
+        <rect width="222" height="78" rx="16" fill="#F4EDE1"/>
+        <text x="16" y="30" class="small-strong">审计与文件</text>
+        <text x="16" y="52" class="note">操作日志 · 上传目录</text>
+        <text x="16" y="68" class="note">按权限读取</text>
+      </g>
+
+      <text x="828" y="866" class="section">部署边界</text>
+      <text x="828" y="892" class="small">同一 HTTPS 域名下按路径隔离静态应用与 API，保留已有站点入口。</text>
+      <g transform="translate(828 914)">
+        <rect width="152" height="78" rx="16" fill="#E7EEE2"/>
+        <text x="16" y="30" class="small-strong">Nginx</text>
+        <text x="16" y="52" class="note">HTTPS / 静态资源</text>
+        <text x="16" y="68" class="note">同源反向代理</text>
+      </g>
+      <path d="M990 953H1024" stroke="#78907C" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <g transform="translate(1034 914)">
+        <rect width="156" height="78" rx="16" fill="#E7EEE2"/>
+        <text x="16" y="30" class="small-strong">Uvicorn</text>
+        <text x="16" y="52" class="note">FastAPI 进程</text>
+        <text x="16" y="68" class="note">systemd 托管</text>
+      </g>
+      <path d="M1200 953H1234" stroke="#78907C" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <g transform="translate(1244 914)">
+        <rect width="258" height="78" rx="16" fill="#F4EDE1"/>
+        <text x="16" y="30" class="small-strong">/personal-safety-check-in/</text>
+        <text x="16" y="52" class="note">入口页 · 学生端 · 管理端</text>
+        <text x="16" y="68" class="note">API 与地图代理保持同源</text>
+      </g>
+    </g>
+
+    <g>
+      <circle cx="82" cy="1062" r="5" fill="#C88B5D"/>
+      <text x="96" y="1067" class="note">隐私边界：学生只读取自己的记录；工作人员只能读取角色、归属和分配范围内的个案。</text>
+      <text x="1380" y="1067" class="note">HERE · 2026</text>
+    </g>
+  </g>
+</svg>
