@@ -20,8 +20,15 @@ export class AccessHandlePoolVFS {
     ) {
       const persistent = new PersistentVFS(name, module)
       try {
-        await persistent.isReady()
-        return persistent
+        const ready = await Promise.race([
+          persistent.isReady().then(() => true),
+          new Promise((resolve) => setTimeout(() => resolve(false), 2500)),
+        ])
+        if (!ready) {
+          await persistent.close().catch(() => {})
+        } else {
+          return persistent
+        }
       } catch (error) {
         await persistent.close().catch(() => {})
         if (!storageErrors.has(error?.name)) throw error

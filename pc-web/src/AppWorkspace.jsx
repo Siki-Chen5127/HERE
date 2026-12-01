@@ -46,11 +46,6 @@ export default function AppWorkspace() {
   const [pendingKnowledgeReviews, setPendingKnowledgeReviews] = useState(0)
   const [pendingWorkorders, setPendingWorkorders] = useState(0)
 
-  useEffect(() => {
-    const roleName = currentUser ? (roleLabels[currentUser.role] || currentUser.role) : '工作人员登录'
-    document.title = `${roleName} | HERE`
-  }, [currentUser])
-
   const loadReviewCounts = useCallback(async () => {
     if (currentUser?.role !== 'admin') return
     try {

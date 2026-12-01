@@ -3,26 +3,12 @@ import { showSuccess } from '../components/SuccessFeedback'
 import { useState } from 'react'
 import { authApi, getApiErrorMessage } from '../services/api'
 
-// VITE_* values are public in the browser. Only opt into all four roles
-// when the backend is connected to a dedicated fictional contest database.
-const demoEnabled = import.meta.env.DEV || import.meta.env.VITE_CONTEST_DEMO_MODE === 'true'
-const configuredDemos = demoEnabled ? [
-  { label: '辅导员', email: import.meta.env.VITE_DEMO_COUNSELOR_EMAIL, password: import.meta.env.VITE_DEMO_COUNSELOR_PASSWORD },
-  { label: '心理咨询师', email: import.meta.env.VITE_DEMO_PSYCHOLOGIST_EMAIL, password: import.meta.env.VITE_DEMO_PSYCHOLOGIST_PASSWORD },
-  { label: '中心负责人', email: import.meta.env.VITE_DEMO_DIRECTOR_EMAIL, password: import.meta.env.VITE_DEMO_DIRECTOR_PASSWORD },
-  { label: '管理员', email: import.meta.env.VITE_DEMO_ADMIN_EMAIL, password: import.meta.env.VITE_DEMO_ADMIN_PASSWORD },
-].filter(account => account.email?.trim() && account.password).map(account => ({ ...account, email: account.email.trim() })) : []
-
-const demoAccounts = import.meta.env.DEV
-  ? [
-      ...configuredDemos,
-      ...[
-        { label: '心理咨询师', email: 'psychologist@here.edu', password: 'Psychologist123!' },
-        { label: '中心负责人', email: 'director@here.edu', password: 'Director123!' },
-        { label: '管理员', email: 'admin@here.edu', password: 'ChangeMe123!' },
-      ].filter(account => !configuredDemos.some(configured => configured.label === account.label)),
-    ]
-  : import.meta.env.VITE_CONTEST_DEMO_MODE === 'true' ? configuredDemos : []
+const demoAccounts = [
+  { label: '辅导员', email: 'wuzetian@qq.com', password: 'Counselor123!' },
+  { label: '心理咨询师', email: 'psychologist@here-demo.invalid', password: 'Psychologist123!' },
+  { label: '中心负责人', email: 'director@here-demo.invalid', password: 'Director123!' },
+  { label: '管理员', email: 'admin@here-demo.invalid', password: 'ChangeMe123!' },
+]
 
 export default function LoginPage({ onLogin }) {
   const initialResetToken = new URLSearchParams(window.location.search).get('reset_token') || ''
@@ -177,7 +163,33 @@ export default function LoginPage({ onLogin }) {
                 <h2 className="text-xl font-bold">工作人员登录</h2>
                 <p className="mt-1 text-sm text-slate-500">使用已审核通过或正在申请的账号登录</p>
 
-                <form className="mt-7 space-y-4" onSubmit={submit}>
+                <div
+                  className="here-account-picker mt-5 rounded-xl border p-4"
+                  role="group"
+                  aria-label="不同管理身份账号（点击自动填写账号密码）"
+                >
+                  <div className="mb-3 flex items-center gap-2">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.16)]"
+                      aria-hidden="true"
+                    />
+                    <p className="text-sm font-bold text-white">不同管理身份账号（点击自动填写账号密码）</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {demoAccounts.map((account) => (
+                      <button
+                        key={account.email}
+                        type="button"
+                        onClick={() => applyDemoAccount(account)}
+                        className="min-h-10 rounded-lg border border-white/30 bg-white px-3 py-2 text-sm font-bold text-emerald-800 shadow-sm transition hover:-translate-y-0.5 hover:border-white hover:bg-emerald-50 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-700"
+                      >
+                        {account.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <form className="mt-6 space-y-4" onSubmit={submit}>
               <label className="block">
                 <span className="mb-1.5 block text-sm font-medium text-slate-700">工作邮箱</span>
                 <div className="relative">
@@ -243,23 +255,6 @@ export default function LoginPage({ onLogin }) {
                   申请工作人员账号
                 </button>
 
-                {demoAccounts.length > 0 && (
-              <div className="mt-6 border-t border-slate-200 pt-5">
-                <p className="mb-2 text-xs font-medium text-slate-500">演示账号</p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {demoAccounts.map((account) => (
-                    <button
-                      key={account.email}
-                      type="button"
-                      onClick={() => applyDemoAccount(account)}
-                      className="rounded-md border border-slate-200 px-2 py-2 text-xs font-medium text-slate-600 hover:border-emerald-300 hover:bg-emerald-50"
-                    >
-                      {account.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-                )}
               </>
             ) : mode === 'register' ? (
               <>
