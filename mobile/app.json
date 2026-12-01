@@ -30,7 +30,7 @@
     "bundleIdentifier": "com.here"
   },
   "web": {
-    "favicon": "./assets/images/app-icon-all.png",
+    "favicon": "./assets/images/here-student-favicon.png",
     "bundler": "metro"
   },
   "plugins": [

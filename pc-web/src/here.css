@@ -58,6 +58,11 @@ html, body { background: var(--here-paper); color: var(--here-ink); }
 .here-login-cover h1 { font-size: clamp(2.55rem,4.2vw,5rem); line-height: 1.15; letter-spacing: -.05em; }
 .here-login-cover p { max-width: 20em; line-height: 1.75; color: #4e6654; }
 .here-login .here-login-panel { background: transparent; border: 0; box-shadow: none; padding-inline: 0; }
+.here-account-picker {
+  border-color: var(--here-deep);
+  background-color: var(--here-deep);
+  box-shadow: 0 10px 28px #3058432e;
+}
 .here-login form > button[type="submit"], .here-workspace button.bg-slate-900 { background-color: var(--here-deep); }
 .here-login form, .here-welcome { animation: here-enter 280ms var(--here-ease) both; }
 .here-welcome {

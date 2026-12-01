@@ -21,12 +21,14 @@ import "./utils/gestureHandler"
 import { useEffect, useState } from "react"
 import { useFonts } from "expo-font"
 import * as Linking from "expo-linking"
-import { Platform } from "react-native"
+import { ActivityIndicator, Platform, Text, View } from "react-native"
 import { KeyboardProvider } from "react-native-keyboard-controller"
 import { initialWindowMetrics, SafeAreaProvider } from "react-native-safe-area-context"
 
 import { AuthProvider } from "./context/AuthContext"
 import { FeedbackHost } from "./components/Feedback"
+import { DualViewportGate } from "./components/DualViewportGate"
+import { useDualViewportDataReceiver } from "./components/useDualViewportRefresh"
 import { initI18n } from "./i18n"
 import { AppNavigator } from "./navigators/AppNavigator"
 import { initializeDatabase } from "./services/database"
@@ -65,6 +67,7 @@ const config = {
  * @returns {JSX.Element} The rendered `App` component.
  */
 export function App() {
+  useDualViewportDataReceiver()
   const {
     initialNavigationState,
     onNavigationStateChange,
@@ -93,7 +96,19 @@ export function App() {
   // In Android: https://stackoverflow.com/a/45838109/204044
   // You can replace with your own loading component if you wish.
   if (!isNavigationStateRestored || !isI18nInitialized || (!areFontsLoaded && !fontLoadError)) {
-    return null
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: "#f6f4e9",
+        }}
+      >
+        <ActivityIndicator color="#365d47" size="large" />
+        <Text style={{ marginTop: 16, color: "#536a5d", fontSize: 14 }}>正在准备学生端</Text>
+      </View>
+    )
   }
 
   // The student web app is mounted below a dedicated server path. React
@@ -114,11 +129,13 @@ export function App() {
       <KeyboardProvider>
         <AuthProvider>
           <ThemeProvider>
-            <AppNavigator
-              linking={linking}
-              initialState={initialNavigationState}
-              onStateChange={onNavigationStateChange}
-            />
+            <DualViewportGate>
+              <AppNavigator
+                linking={linking}
+                initialState={initialNavigationState}
+                onStateChange={onNavigationStateChange}
+              />
+            </DualViewportGate>
             <FeedbackHost />
           </ThemeProvider>
         </AuthProvider>
